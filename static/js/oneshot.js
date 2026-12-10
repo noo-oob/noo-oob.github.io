@@ -423,7 +423,7 @@ var waitingforclick = true
 var stupi = 1
 var holdstartup = ''
 
-if (!skipboot) {
+if (!skipboot && !isMobile()) {
   setTimeout(() => {
     startuplogo.style.display = 'block'
 
