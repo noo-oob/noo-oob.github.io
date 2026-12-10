@@ -24,7 +24,7 @@ html, body {
     cursor: url(../themeFiles/oneshotThemeFiles/mouse/default.png),default;
     margin: 0;
     user-select: none;
-    image-rendering: auto;
+    image-rendering: pixelated;
 }
 
 .background {
