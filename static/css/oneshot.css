@@ -10,6 +10,9 @@ html {
 
 body {
     overflow: auto;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -ms-backface-visibility: hidden;
 }
 
 html, body {
@@ -64,19 +67,38 @@ html, body {
 
 #documentsApp {
     background-image: url(../themeFiles/oneshotThemeFiles/apps/folder.png);
-    height: 96px;
-    width: 96px;
-    background-repeat: round;
-    position: fixed;
     top: 32px;
     left: 64px;
     cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
+}
+
+#jukeboxApp {
+    background-image: url(../themeFiles/oneshotThemeFiles/apps/music.png);
+    top: 192px;
+    left: 64px;
+    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
+}
+
+#settingsApp {
+    background-image: url(../themeFiles/oneshotThemeFiles/apps/settings.png);
+    top: 352px;
+    left: 64px;
+    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
+}
+
+.app {
+    height: 96px;
+    width: 96px;
+    background-size: 96px 96px;
+    background-repeat: no-repeat;
+    position: fixed;
 }
 
 .appText {
     position: relative;
     top: 64px;
     left: -20px;
+    width: 136px;
     font-family: "Terminus";
     color: #9665ff;
     text-align: center;
@@ -196,6 +218,7 @@ html, body {
 }
 
 .button {
+    border: none;
     position: relative;
     outline-width: 5px;
     outline-style: solid;
@@ -210,4 +233,33 @@ html, body {
     text-align: center;
     line-height: 100px;
     cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
+}
+
+.sbutton {
+    border: none;
+    position: relative;
+    outline-width: 5px;
+    outline-style: solid;
+    outline-color: #9665ff;
+    background-color: black;
+    width: 200px;
+    height: 50px;
+    font-family: "Terminus";
+    color: #9665ff;
+    font-size: 22px;
+    display: inline-block;
+    text-align: center;
+    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
+}
+
+.button:hover {
+    background-color: #141414;
+}
+
+.sbutton:hover {
+    background-color: #141414;
+}
+
+#jukeboxbutton {
+    background: var(--jukeboxbutton, url('../themeFiles/oneshotThemeFiles/jukebox/play.png'));
 }

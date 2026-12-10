@@ -10,8 +10,8 @@ html {
 html, body {
     font-family: "8bitoperator_jve";
     height: 100%;
-    width: 100%;
     min-height: 100%;
+    width: 100%;
     min-width: 100%;
     margin: 0;
 }
@@ -19,15 +19,20 @@ html, body {
 .background {
     background-color: #000000;
     color: white;
+    height: 100%;
+    min-height: 100%;
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
 }
 
-.center {
+.centermiddle {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    width: 100%;
+    align-items: center;
     height: 100%;
-    overflow: hidden;
+    text-align: center;
 }
 
 #tree {
@@ -35,7 +40,6 @@ html, body {
     max-width: 100%;
     min-height: 320px;
     max-height: 100%;
-    position: relative;
     color: black;
     cursor:pointer;
 }

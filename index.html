@@ -2,19 +2,173 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="./static/css/deltarune.css">
-        <title>* Well, there is a page here.</title>
-        <link rel="icon" type="image/x-icon" href="./static/themeFiles/deltaruneThemeFiles/other/tree.ico">
+        <link rel="stylesheet" href="./static/css/oneshot.css">
+        <title>The World Machine</title>
+        <link rel="icon" type="image/x-icon" href="./static/themeFiles/oneshotThemeFiles/other/thesun.ico">
     </head>
+        <body class="background">
+            <div class="window" id="isMobileWindow" style="top: calc(35% - 37.5px); left: 10%; width: 80%; height: 400px; cursor: url(./static/themeFiles/oneshotThemeFiles/mouse/default.png),default;">
+                <p class="windowtitle" id="isMobileTitle" style="cursor: url(./static/themeFiles/oneshotThemeFiles/mouse/default.png),default">Prompt</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/other/question.png" class="windowicon">
+                <div class="windowcontainer" style="left: 0%; width: 100%; height: 100%;">
+                    <p class="windowtext" style="top: 20px; text-align: center; width: 100%; font-size: 40px;">Are you on mobile?</p>
+                    <a href="mobile.html"><div class="button" style="top: 100px; width: 20%; height: 100px; left: 15%; display: inline-block; justify-content: center;" id="isMobileYes">Yes</div></a>
+                    <div class="button" style="top: 100px; width: 20%; height: 100px; left: 45%; display: inline-block; justify-content: center;" id="isMobileNo">No</div>
+                </div>
+            </div>
 
-    <audio src="./media/dogbark.mp3" type="audio/mp3" id="dogbarkaudio"></audio>
+            <div class="window" id="documentWindow" style="top: 200px; left: 400px;">
+                <p class="windowtitle" id="documentTitle">Documents</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/folder.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="documentX">
+                <div class="windowfilecontainer">
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" id="aboutmeopener" class="textfiledocuments">
+                        <p class="documentwindowtext">aboutMe</p>
+                    </div>
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" id="myexperienceopener" class="textfiledocuments">
+                        <p class="documentwindowtext">myExperience</p>
+                    </div>
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" id="myprojectsopener" class="textfiledocuments">
+                        <p class="documentwindowtext">myProjects</p>
+                    </div>
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" id="gamesiplayopener" class="textfiledocuments">
+                        <p class="documentwindowtext">playedGames</p>
+                    </div>
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" id="dogopener" class="textfiledocuments">
+                        <p class="documentwindowtext">dog.exe</p>
+                    </div>
+                </div>
+                <div class="extrawindowcontainer" style="display: none;" id="documentExtraContainer"></div>
+            </div>
 
-    <body class="background">
-        <div class="center">
-            <img src="./static/themeFiles/deltaruneThemeFiles/images/tree.gif" id="tree">
-            <img src="./media/dog.gif" style="position:absolute; top:-73; left:-100; opacity:0; cursor:pointer;" class="unselectable" id="dog">
-        </div>
-    </body>
+            <div class="window" id="settingsWindow" style="top: 200px; left: 600px;">
+                <p class="windowtitle" id="settingsTitle">Customize</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/settings.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="settingsX">
+                <div class="windowcontainer">
+                    <p class="windowtext" style="top: -10px; left: 15px; width: 660px; height: 15px;" id="bgtext">
+                        Background: MyBurdenisLight.png
+                    </p>
+                    <button class="sbutton" style="left: 19px;" id="bgbutton">Change Background</button>
+                    <p class="windowtext" style="top: 2px; left: 15px; width: 660px; height: 15px; font-size: 16px;">
+                        Changing background can cause a small flash<br>
+                        Backgrounds are saved in your cookie
+                    </p>
+                </div>
+                <div class="extrawindowcontainer" style="display: none;" id="settingsExtraContainer"></div>
+            </div>
 
-    <script src="./static/js/deltarune.js"></script>
+            <div class="window" id="aboutmetextwindow" style="top: 300px; left: 450px;">
+                <p class="windowtitle" id="aboutmetitlebar">aboutMe</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="aboutmeX">
+                <div class="windowcontainer">
+                    <p class="windowtext" style="top: -10px; left: 20px; width: 660px;">
+                        Hello!<br>
+                        I'm Noob, and I'm an INTJ-T.
+                    </p>
+                    <p class="windowtext" id="timezonetext" style="top: -50px; left: 20px; width: 660px;">
+                        My current timezone is GMT$timezone, and you can see the current time for me at the bottom right.
+                    </p>
+                    <p class="windowtext" style="top: -80px; left: 20px; width: 660px;">
+                        I occassionally make projects when I feel like it, though most of them aren't serious.
+                    </p>
+                </div>
+                <div class="extrawindowcontainer" style="display: none;" id="aboutmeextracontainer"></div>
+            </div>
+
+            <div class="window" id="dogtextwindow" style="top: 333px; left: 444px; width: 200px;">
+                <p class="windowtitle" id="dogtitlebar" style="width:100px;">dog.exe</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="dogX" style="width: 0px; height: 0px;">
+                <div class="windowcontainer" style="width: 200px; height: 145px;">
+                    <img src="./media/dog.gif" style="top: -10px;"></img>
+                </div>
+                <div class="extrawindowcontainer" style="display: none; width: 200px;" id="dogextracontainer"></div>
+            </div>
+
+            <div class="window" id="myexperiencetextwindow" style="top: 250px; left: 300px;">
+                <p class="windowtitle" id="myexperiencetitlebar">myExperience</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="myexperienceX">
+                <div class="windowcontainer">
+                    <p class="windowtext" style="top: -10px; left: 20px; width: 660px;">
+                        I have decent experience with coding, and I've done a bit of editing with DaVinci Resolve.<br><br>
+                        I've done coding the most with Python and Luau, but I've used Lua, GDScript, and Javascript a couple of times.<br><br>
+                    </p>
+                </div>
+                <div class="extrawindowcontainer" style="display: none;" id="myexperienceextracontainer"></div>
+            </div>
+
+            <div class="window" id="myprojectstextwindow" style="top: 250px; left: 300px;">
+                <p class="windowtitle" id="myprojectstitlebar">myProjects</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="myprojectsX">
+                <div class="windowcontainer">
+                    <p class="windowtext" style="top: -10px; left: 20px; width: 660px;">
+                        My main completed projects are random shitposts on roblox and this website.<br><br>
+                        Other than that, I have a few videos I've edited and put on channels.<br><br>
+                        There's also this recreation of a friend's game: <a href="https://noo-oob.github.io/richrick" style="color: #9665ff;">Rich Rick's Portal Adventure</a>
+                    </p>
+                </div>
+                <div class="extrawindowcontainer" style="display: none;" id="myprojectsextracontainer"></div>
+            </div>
+
+            <div class="window" id="gamesiplaytextwindow" style="top: 250px; left: 300px;">
+                <p class="windowtitle" id="gamesiplaytitlebar">playedGames</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="gamesiplayX">
+                <div class="windowcontainer">
+                    <p class="windowtext" style="top: -10px; left: 20px; width: 660px;">
+                        I mainly play games on Steam. You can check out my profile <a href="https://steamcommunity.com/profiles/76561199439634557/" style="color: #9665ff;">here</a>.<br><br>
+                        Some of the games I really like are The Binding of Isaac, Mewgenics, Balatro, Celeste, Deltarune and both of the Hollow Knight games.
+                    </p>
+                </div>
+                <div class="extrawindowcontainer" style="display: none;" id="gamesiplayextracontainer"></div>
+            </div>
+
+            <div class="window" id="jukeboxWindow" style="top: 250px; left: 300px; width: 380px; height: 335px;">
+                <p class="windowtitle" id="jukeboxTitle" style="width:280px;">Jukebox</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/music.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="jukeboxX" style="left: 292px; top: -87px;">
+                <div class="windowcontainer" style="width: 380px; height: 335px;">
+                    <div style="height: 200px;">
+                        <img src="./static/themeFiles/oneshotThemeFiles/jukebox/small_sun.png" style="position: absolute; left: 15px; top: 150px; width: 50px; height: 50px; image-rendering: pixelated;"></img>
+                        <img src="./static/themeFiles/oneshotThemeFiles/jukebox/grammaphone.png" style="position: absolute; left: 50px; top: 0px; width: 200px; height: 200px; image-rendering: pixelated;" id="grammaphone"></img>
+                        <img src="./static/themeFiles/oneshotThemeFiles/jukebox/niko_sleep.gif" style="position: absolute; left: 200px; top: 0px; width: 200px; height: 200px; image-rendering: pixelated;" id="nikojuke"></img>
+                    </div>
+                    <p class="windowtext" style="top: -10px; left: 20px; width: 400px; height: 10px; font-size: 28px;">
+                        Current Track: Crazy Days
+                    </p>
+                    <button class="sbutton" style="left: 20px; width:50px;" id="jukeboxbutton"></button>
+                    <p class="windowtext" id="jukeboxtime" style="width: 400px; height: 10px; top: -73px; left: 90px;">
+                        0:00 / 0:00
+                    </p>
+                    <audio src="./media/jukebox.mp3" id="jukeboxsong" loading="eager"></audio>
+                </div>
+                <div class="extrawindowcontainer" style="display: none; width: 400px; height: 335px;" id="jukeboxExtraContainer"></div>
+            </div>
+
+            <div id='documentsApp' class='app'>
+                <p class='appText'>Documents</p>
+            </div>
+
+            <div id='jukeboxApp' class='app'>
+                <p class='appText'>Jukebox</p>
+            </div>
+
+            <div id='settingsApp' class='app'>
+                <p class='appText'>Customize</p>
+            </div>
+
+            <div id="bottombar">
+                <p id="time"></p>
+            </div>
+        </body>
+    <script src="./static/js/oneshot.js"></script>
 </html>
