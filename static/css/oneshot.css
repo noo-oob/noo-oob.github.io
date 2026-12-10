@@ -9,6 +9,7 @@ html {
 }
 
 body {
+    font-family: "Terminus";
     overflow: auto;
     -webkit-backface-visibility: hidden;
     -moz-backface-visibility: hidden;
