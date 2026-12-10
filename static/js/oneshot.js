@@ -4,6 +4,10 @@ function getCookie(name) {
   if (parts.length === 2) return parts.pop().split(';').shift();
 }
 
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 function preloadImage(url)
 {
     var img=new Image();
@@ -329,6 +333,37 @@ settingsTitleBar.onmouseup = function(){
     }
 }
 
+// options for settings
+var skipboot = getCookie('skipbootup')
+if (skipboot == undefined) {
+  document.cookie = 'skipbootup=false'
+  skipboot = false
+}
+else {
+  skipboot = (skipboot == 'true')
+}
+
+skipbootbutton = document.getElementById('skipbootupbutton')
+if (!skipboot){
+  skipbootupbutton.style.setProperty('--bgsizecheck', '0%')
+}
+else {
+  skipbootupbutton.style.setProperty('--bgsizecheck', '75%')
+}
+
+skipbootbutton.onclick = function(){
+  skipboot = !skipboot
+
+  document.cookie = 'skipbootup='.concat(skipboot.toString())
+
+  if (!skipboot){
+    skipbootupbutton.style.setProperty('--bgsizecheck', '0%')
+  }
+  else {
+    skipbootupbutton.style.setProperty('--bgsizecheck', '75%')
+  }
+}
+
 // text files
 function setUpText(nameoffile, index, array){
     let txtopener = document.getElementById(nameoffile+'opener')
@@ -368,3 +403,102 @@ function setUpText(nameoffile, index, array){
 
 const textfiles = ['aboutme', 'myexperience', 'myprojects', 'gamesiplay', 'dog']
 textfiles.forEach(setUpText)
+
+var bootuplines = [
+  "TWMBIOS(C)X021 TWM ENTERPRISE, INC.",
+  "",
+  "XIDON 2290-B ACPI BIOS Revision 1043",
+  "CPU: YTEC(R) Y-4430M CPU @1.650GHz",
+  "",
+  "Checking LPRAM$",
+  "2048KB OK",
+  "",
+  "Finishing Boot Sequence$"
+]
+
+startupb = document.getElementById('startup')
+startuplogo = document.getElementById('startuplogo')
+startuptext = document.getElementById('startuptext')
+var waitingforclick = true
+var stupi = 1
+var holdstartup = ''
+
+if (!skipboot) {
+  setTimeout(() => {
+    startuplogo.style.display = 'block'
+
+    setTimeout(async () => {
+      startuptext.onclick = async function() {
+        startuptext.style.setProperty('--startuptextcursor', 'url(../themeFiles/oneshotThemeFiles/mouse/default.png),default')
+        waitingforclick = false
+        startuptext.onclick = null
+
+        startuptext.textContent = ''
+
+        await sleep(500);
+
+        for (let t of bootuplines) {
+          if (t.endsWith('$')){
+            t = t.substring(0, t.length - 1)
+            startuptext.textContent += t
+            holdstartup = startuptext.innerHTML
+
+            stupi = 0
+            for (let doti = 0; doti < 6; doti++) {
+              await sleep(250);
+              stupi += 1;
+              if (stupi > 3) {
+                stupi = 1
+              }
+
+              startuptext.innerHTML = holdstartup
+              startuptext.textContent += '.'.repeat(stupi)
+            }
+            startuptext.innerHTML += '\n'
+
+            await sleep(100);
+          }
+          else {
+            startuptext.textContent += t
+            startuptext.innerHTML += '\n'
+            if (t != ''){
+              await sleep(350);
+            }
+            else {
+              await sleep(150);
+            }
+          }
+        }
+
+        startuptext.innerHTML += '\n'
+        startuptext.textContent += 'Welcome to The World Machine'
+
+        var startup = new Audio('./static/themeFiles/oneshotThemeFiles/startup/startup.wav');
+        startup.volume = 0.2
+        startup.play();
+
+        for (let fadei = 0; fadei < 100; fadei++) {
+          startupb.style.opacity = (100 - fadei)/100
+          startupb.style.filter = 'alpha(opacity=' + ((100 - fadei)/100) * 100 + ")";
+          await sleep(15);
+        }
+
+        startupb.style.display = 'none'
+
+        startupb.remove();
+      }
+
+      while (waitingforclick) {
+        startuptext.textContent = 'Click to start booting sequence'.concat('.'.repeat(stupi));
+        stupi += 1;
+        if (stupi > 3) {
+          stupi = 1
+        }
+        await sleep(500);
+      }
+    }, 500)
+  }, 250)
+}
+else {
+  startupb.remove();
+}
