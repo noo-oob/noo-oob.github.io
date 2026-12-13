@@ -73,6 +73,29 @@ var my = 0
 var offsetx = 0
 var offsety = 0
 
+var dmup = []
+
+var tboiruffle = null
+
+window.RufflePlayer = window.RufflePlayer || {};
+    window.addEventListener("load", (event) => {
+        const ruffle = window.RufflePlayer.newest();
+        const player = ruffle.createPlayer();
+        const container = document.getElementById("tboiembed");
+        container.appendChild(player);
+        player.ruffle().load({
+          url: "static/swf/tboi.swf",
+        }).then(() => {
+          player.ruffle().suspend();
+          player.ruffle().volume = 0
+        });
+
+        player.style.width = "500px";
+        player.style.height = "375px";
+
+        tboiruffle = player.ruffle()
+});
+
 document.addEventListener('mousemove', function(event) {
     mx = event.clientX
     my = event.clientY
@@ -196,42 +219,114 @@ if (background)
 }
 
 // apps
+function setUpApp(nameofapp, index, array){
+    let appopener = document.getElementById(nameofapp+'App')
+    let appWindow = document.getElementById(nameofapp+'Window')
+    let appX = document.getElementById(nameofapp+'X')
+    let appTitleBar = document.getElementById(nameofapp+'Title')
 
-// jukebox
-jukeboxApp = document.getElementById('jukeboxApp')
-jukeboxWindow = document.getElementById('jukeboxWindow')
-jukeboxX = document.getElementById('jukeboxX')
-jukeboxTitleBar = document.getElementById('jukeboxTitle')
-jukeboxExtraContainer = document.getElementById('jukeboxExtraContainer')
+    appopener.onclick = function(){
+        appWindow.style.display = 'block'
+    };
 
-jukeboxApp.onclick = function(){
-    jukeboxWindow.style.display = 'block'
-};
-
-jukeboxX.onclick = function(){
-   jukeboxWindow.style.display = 'none'
-};
-
-jukeboxTitleBar.onmousedown = function(){
-    if (!currentdragging){
-        offsetx = parseInt(jukeboxWindow.style.left, 10) - mx
-        offsety = parseInt(jukeboxWindow.style.top, 10) - my
-        currentdragging = jukeboxWindow
-        jukeboxTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-        jukeboxExtraContainer.style = 'top: -800px; left: -125px; width: 950px; height: 500px;'
+    appopener.onmouseenter = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+      }
     }
-};
 
-jukeboxTitleBar.onmouseup = function(){
-    if (currentdragging = jukeboxWindow){
-        currentdragging = null
-        jukeboxTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
+    appopener.onmouseleave = function(){
+      if (!currentdragging) {
         document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
-        jukeboxExtraContainer.style = 'top: -640px; width: 700px; height: 100px; z-index: -1;'
+      }
     }
+
+    appX.onclick = function(){
+        appWindow.style.display = 'none'
+    };
+
+    appX.onmouseenter = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+      }
+    }
+
+    appX.onmouseleave = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+      }
+    }
+
+    appTitleBar.onmouseenter = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
+      }
+    }
+
+    appTitleBar.onmouseleave = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+      }
+    }
+
+    appTitleBar.onmousedown = function(){
+        if (!currentdragging){
+            offsetx = parseInt(appWindow.style.left, 10) - mx
+            offsety = parseInt(appWindow.style.top, 10) - my
+            currentdragging = appWindow
+            document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
+        }
+    };
+
+    function mupfunction(){
+        if (currentdragging == appWindow){
+            currentdragging = null
+            if (appTitleBar.matches(':hover')){
+              document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
+            }
+            else {
+              document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+            }
+        }
+    }
+
+    dmup.push(mupfunction)
 }
 
+const appnames = ['jukebox', 'document', 'fun', 'settings']
+appnames.forEach(setUpApp)
+
+// buttons
+const buttypes = ['button', 'sbutton', 'checkbutton']
+buttypes.forEach((btype) => {
+  let btyped = document.getElementsByClassName(btype)
+  btyped = [].slice.call(btyped);
+  btyped.forEach((buttonelement) => {
+    buttonelement.onmouseenter = function(){
+      if (!currentdragging) {
+        buttonelement.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+      }
+      else {
+        buttonelement.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
+      }
+    }
+
+    buttonelement.onmouseleave = function(){
+      if (!currentdragging) {
+        buttonelement.style.cursor = "";
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+      }
+    }
+
+    buttonelement.onmouseup = function(){
+      buttonelement.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+    }
+  })
+})
+
+// jukebox
 var jstate = false
 
 jukeboxPlay = document.getElementById('jukeboxbutton')
@@ -260,77 +355,6 @@ jukeboxPlay.onclick = function(){
     jukeboxsong.pause();
     jukeboxsong.currentTime = 0;
   }
-}
-
-
-// documents
-documentsApp = document.getElementById('documentsApp')
-documentWindow = document.getElementById('documentWindow')
-documentX = document.getElementById('documentX')
-documentTitleBar = document.getElementById('documentTitle')
-documentExtraContainer = document.getElementById('documentExtraContainer')
-
-documentsApp.onclick = function(){
-    documentWindow.style.display = 'block'
-};
-
-documentX.onclick = function(){
-    documentWindow.style.display = 'none'
-};
-
-documentTitleBar.onmousedown = function(){
-    if (!currentdragging){
-        offsetx = parseInt(documentWindow.style.left, 10) - mx
-        offsety = parseInt(documentWindow.style.top, 10) - my
-        currentdragging = documentWindow
-        documentTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-        documentExtraContainer.style = 'top: -800px; left: -125px; width: 950px; height: 500px;'
-    }
-};
-
-documentTitleBar.onmouseup = function(){
-    if (currentdragging = documentWindow){
-        currentdragging = null
-        documentTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
-        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
-        documentExtraContainer.style = 'top: -640px; width: 700px; height: 100px; z-index: -1;'
-    }
-}
-
-// settings
-settingsApp = document.getElementById('settingsApp')
-settingsWindow = document.getElementById('settingsWindow')
-settingsX = document.getElementById('settingsX')
-settingsTitleBar = document.getElementById('settingsTitle')
-settingsExtraContainer = document.getElementById('settingsExtraContainer')
-
-settingsApp.onclick = function(){
-    settingsWindow.style.display = 'block'
-};
-
-settingsX.onclick = function(){
-   settingsWindow.style.display = 'none'
-};
-
-settingsTitleBar.onmousedown = function(){
-    if (!currentdragging){
-        offsetx = parseInt(settingsWindow.style.left, 10) - mx
-        offsety = parseInt(settingsWindow.style.top, 10) - my
-        currentdragging = settingsWindow
-        settingsTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-        settingsExtraContainer.style = 'top: -800px; left: -125px; width: 950px; height: 500px;'
-    }
-};
-
-settingsTitleBar.onmouseup = function(){
-    if (currentdragging = settingsWindow){
-        currentdragging = null
-        settingsTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
-        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
-        settingsExtraContainer.style = 'top: -640px; width: 700px; height: 100px; z-index: -1;'
-    }
 }
 
 // options for settings
@@ -367,42 +391,126 @@ skipbootbutton.onclick = function(){
 // text files
 function setUpText(nameoffile, index, array){
     let txtopener = document.getElementById(nameoffile+'opener')
-    let txtWindow = document.getElementById(nameoffile+'textwindow')
+    let txtWindow = document.getElementById(nameoffile+'window')
     let txtX = document.getElementById(nameoffile+'X')
     let txtTitleBar = document.getElementById(nameoffile+'titlebar')
-    let txtExtraContainer = document.getElementById(nameoffile+'extracontainer')
 
     txtopener.onclick = function(){
         txtWindow.style.display = 'block'
     };
 
+    txtopener.onmouseenter = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+      }
+    }
+
+    txtopener.onmouseleave = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+      }
+    }
+
     txtX.onclick = function(){
         txtWindow.style.display = 'none'
     };
+
+    txtX.onmouseenter = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/hover.png'), pointer";
+      }
+    }
+
+    txtX.onmouseleave = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+      }
+    }
+
+    txtTitleBar.onmouseenter = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
+      }
+    }
+
+    txtTitleBar.onmouseleave = function(){
+      if (!currentdragging) {
+        document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+      }
+    }
 
     txtTitleBar.onmousedown = function(){
         if (!currentdragging){
             offsetx = parseInt(txtWindow.style.left, 10) - mx
             offsety = parseInt(txtWindow.style.top, 10) - my
             currentdragging = txtWindow
-            txtTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
             document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/dragging.png'), pointer";
-            txtExtraContainer.style = 'top: -800px; left: -125px; width: 950px; height: 500px;'
         }
     };
 
-    txtTitleBar.onmouseup = function(){
-        if (currentdragging = txtWindow){
+    function mupfunction(){
+        if (currentdragging == txtWindow){
             currentdragging = null
-            txtTitleBar.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
-            document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
-            txtExtraContainer.style = 'top: -640px; width: 700px; height: 100px; z-index: -1;'
+            if (txtTitleBar.matches(':hover')){
+              document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/draggable.png'), pointer";
+            }
+            else {
+              document.body.style.cursor = "url('./static/themeFiles/oneshotThemeFiles/mouse/default.png'), pointer";
+            }
         }
     }
+
+    dmup.push(mupfunction)
 }
 
-const textfiles = ['aboutme', 'myexperience', 'myprojects', 'gamesiplay', 'dog']
+const textfiles = ['aboutme', 'myexperience', 'myprojects', 'gamesiplay', 'dog', 'invert', 'tboi', 'arch']
 textfiles.forEach(setUpText)
+
+// tboi extra code for embed
+var tboiX = document.getElementById('tboiX')
+var tboiopener = document.getElementById('tboiopener')
+var tboiWindow = document.getElementById('tboiwindow')
+
+tboiX.onclick = function(){
+  tboiwindow.style.display = 'none';
+  tboiruffle.volume = 0;
+  tboiruffle.suspend();
+};
+
+tboiopener.onclick = function(){
+  tboiwindow.style.display = 'block';
+  tboiruffle.volume = 1;
+  tboiruffle.resume();
+};
+
+// mouse up functions for both documents files and apps
+
+document.onmouseup = function(){
+  dmup.forEach((t, i, a) => {
+    t();
+  })
+}
+
+// archipelago
+var archwindow = document.getElementById('archwindow')
+var archimg = document.getElementById('archipelagoimg')
+
+addEventListener("keydown", function(event){
+  if (archwindow.style.display == 'block'){
+    if (event.key == 'g'){
+      var audio = new Audio('./media/1.mp3');
+      audio.play();
+
+      archimg.src = './media/arch1.png';
+    }
+    if (event.key == 'h'){
+      var audio = new Audio('./media/2.mp3');
+      audio.play();
+
+      archimg.src = './media/arch2.png';
+    }
+  }
+})
 
 var bootuplines = [
   "TWMBIOS(C)X021 TWM ENTERPRISE, INC.",

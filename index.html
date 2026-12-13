@@ -17,6 +17,62 @@
                 </div>
             </div>
 
+            <div class="window" id="invertwindow" style="top: 325px; left: 300px; width: 350px; z-index: 3;">
+                <p class="windowtitle" id="inverttitlebar" style="width: 275px;">Invert</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="invertX" style="left: 257px;">
+                <div class="windowcontainer" style="-webkit-backdrop-filter: invert(100%); backdrop-filter: invert(100%); width: 350px; height: 300px; background: none;"></div>
+            </div>
+
+            <div class="window" id="funWindow" style="top: 242px; left: 100px;">
+                <p class="windowtitle" id="funTitle">Fun</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/fun.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="funX">
+                <div class="windowfilecontainer">
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" id="invertopener" class="textfiledocuments">
+                        <p class="documentwindowtext">Invert</p>
+                    </div>
+
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/tboi.png" id="tboiopener" class="textfiledocuments">
+                        <p class="documentwindowtext">TBOI</p>
+                    </div>
+
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" id="dogopener" class="textfiledocuments">
+                        <p class="documentwindowtext">dog.exe</p>
+                    </div>
+
+                    <div class="filecontainer">
+                        <img src="./static/themeFiles/oneshotThemeFiles/apps/music.png" id="archopener" class="textfiledocuments">
+                        <p class="documentwindowtext">Archipelago</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="window" id="archwindow" style="top: 344px; left: 123px;">
+                <p class="windowtitle" id="archtitlebar">Archipelago</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/music.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="archX">
+                <div class="windowcontainer" style="text-align: center;">
+                    <img src="./media/arch1.png" style="width: 80%; top: 40px; position: relative;" id="archipelagoimg">
+                    <p class="windowtext" style="position: relative; top: 50px;">
+                        press h and g to play notes
+                    </ p>
+                </div>
+            </div>
+
+            <div class="window" id="tboiwindow" style="top: 372px; left: 328px; width: 500px;">
+                <p class="windowtitle" id="tboititlebar" style="width: 400px;">The Binding of Isaac</p>
+                <img src="./static/themeFiles/oneshotThemeFiles/apps/tboi.png" class="windowicon">
+                <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="tboiX" style="left: 408px;">
+                <div class="windowcontainer" style="width:500px; height: 375px;">
+                    <object id="tboiembed">
+                    </object>
+                </div>
+            </div>
+
             <div class="window" id="documentWindow" style="top: 200px; left: 400px;">
                 <p class="windowtitle" id="documentTitle">Documents</p>
                 <img src="./static/themeFiles/oneshotThemeFiles/apps/folder.png" class="windowicon">
@@ -38,12 +94,7 @@
                         <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" id="gamesiplayopener" class="textfiledocuments">
                         <p class="documentwindowtext">playedGames</p>
                     </div>
-                    <div class="filecontainer">
-                        <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" id="dogopener" class="textfiledocuments">
-                        <p class="documentwindowtext">dog.exe</p>
-                    </div>
                 </div>
-                <div class="extrawindowcontainer" style="display: none;" id="documentExtraContainer"></div>
             </div>
 
             <div class="window" id="settingsWindow" style="top: 200px; left: 600px;">
@@ -66,10 +117,9 @@
 
                     <button class="checkbutton" style="left: 350px; top: -35px;" id="skipbootupbutton"></button>
                 </div>
-                <div class="extrawindowcontainer" style="display: none;" id="settingsExtraContainer"></div>
             </div>
 
-            <div class="window" id="aboutmetextwindow" style="top: 300px; left: 450px;">
+            <div class="window" id="aboutmewindow" style="top: 300px; left: 450px;">
                 <p class="windowtitle" id="aboutmetitlebar">aboutMe</p>
                 <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
                 <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="aboutmeX">
@@ -85,20 +135,18 @@
                         I occassionally make projects when I feel like it, though most of them aren't serious.
                     </p>
                 </div>
-                <div class="extrawindowcontainer" style="display: none;" id="aboutmeextracontainer"></div>
             </div>
 
-            <div class="window" id="dogtextwindow" style="top: 333px; left: 444px; width: 200px;">
+            <div class="window" id="dogwindow" style="top: 333px; left: 444px; width: 200px;">
                 <p class="windowtitle" id="dogtitlebar" style="width:100px;">dog.exe</p>
                 <img src="./static/themeFiles/oneshotThemeFiles/apps/picture.png" class="windowicon">
                 <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="dogX" style="width: 0px; height: 0px;">
                 <div class="windowcontainer" style="width: 200px; height: 145px;">
                     <img src="./media/dog.gif" style="top: -10px;"></img>
                 </div>
-                <div class="extrawindowcontainer" style="display: none; width: 200px;" id="dogextracontainer"></div>
             </div>
 
-            <div class="window" id="myexperiencetextwindow" style="top: 250px; left: 300px;">
+            <div class="window" id="myexperiencewindow" style="top: 250px; left: 300px;">
                 <p class="windowtitle" id="myexperiencetitlebar">myExperience</p>
                 <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
                 <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="myexperienceX">
@@ -108,10 +156,9 @@
                         I've done coding the most with Python and Luau, but I've used Lua, GDScript, and Javascript a couple of times.<br><br>
                     </p>
                 </div>
-                <div class="extrawindowcontainer" style="display: none;" id="myexperienceextracontainer"></div>
             </div>
 
-            <div class="window" id="myprojectstextwindow" style="top: 250px; left: 300px;">
+            <div class="window" id="myprojectswindow" style="top: 250px; left: 300px;">
                 <p class="windowtitle" id="myprojectstitlebar">myProjects</p>
                 <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
                 <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="myprojectsX">
@@ -122,10 +169,9 @@
                         There's also this recreation of a friend's game: <a href="https://noo-oob.github.io/richrick" style="color: #9665ff;">Rich Rick's Portal Adventure</a>
                     </p>
                 </div>
-                <div class="extrawindowcontainer" style="display: none;" id="myprojectsextracontainer"></div>
             </div>
 
-            <div class="window" id="gamesiplaytextwindow" style="top: 250px; left: 300px;">
+            <div class="window" id="gamesiplaywindow" style="top: 250px; left: 300px;">
                 <p class="windowtitle" id="gamesiplaytitlebar">playedGames</p>
                 <img src="./static/themeFiles/oneshotThemeFiles/apps/doc.png" class="windowicon">
                 <img src="./static/themeFiles/oneshotThemeFiles/other/x.png" class="windowX" id="gamesiplayX">
@@ -135,7 +181,6 @@
                         Some of the games I really like are The Binding of Isaac, Mewgenics, Balatro, Celeste, Deltarune and both of the Hollow Knight games.
                     </p>
                 </div>
-                <div class="extrawindowcontainer" style="display: none;" id="gamesiplayextracontainer"></div>
             </div>
 
             <div class="window" id="jukeboxWindow" style="top: 250px; left: 300px; width: 380px;">
@@ -157,15 +202,18 @@
                     </p>
                     <audio src="./media/jukebox.mp3" id="jukeboxsong" loading="eager" loop></audio>
                 </div>
-                <div class="extrawindowcontainer" style="display: none; width: 400px; height: 335px;" id="jukeboxExtraContainer"></div>
             </div>
 
-            <div id='documentsApp' class='app'>
+            <div id='documentApp' class='app'>
                 <p class='appText'>Documents</p>
             </div>
 
             <div id='jukeboxApp' class='app'>
                 <p class='appText'>Jukebox</p>
+            </div>
+
+            <div id='funApp' class='app'>
+                <p class='appText'>Fun</p>
             </div>
 
             <div id='settingsApp' class='app'>
@@ -181,5 +229,6 @@
                 <p id="startuptext"></p>
             </div>
         </body>
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
     <script src="./static/js/oneshot.js"></script>
 </html>

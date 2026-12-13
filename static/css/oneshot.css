@@ -6,11 +6,18 @@
 
 html {
     overflow: hidden;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
     font-family: "Terminus";
-    overflow: auto;
     -webkit-backface-visibility: hidden;
     -moz-backface-visibility: hidden;
     -ms-backface-visibility: hidden;
@@ -34,7 +41,6 @@ html, body {
     background-position-y:var(--wallpaperoffset, top 0px);
     offset-position: 0px;
     color: #eeeeee;
-    cursor: url(../themeFiles/oneshotThemeFiles/mouse/default.png),default;
 }
 
 @font-face {
@@ -56,8 +62,7 @@ html, body {
     bottom: 0;
     width: 100%;
     height: 75px;
-    z-index: 3;
-    cursor: url(../themeFiles/oneshotThemeFiles/mouse/default.png),default;
+    z-index: 49;
 }
 
 #time {
@@ -71,25 +76,28 @@ html, body {
     padding-right: 25px;
 }
 
-#documentsApp {
+#documentApp {
     background-image: url(../themeFiles/oneshotThemeFiles/apps/folder.png);
     top: 32px;
     left: 64px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
 }
 
 #jukeboxApp {
     background-image: url(../themeFiles/oneshotThemeFiles/apps/music.png);
     top: 192px;
     left: 64px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
+}
+
+#funApp {
+    background-image: url(../themeFiles/oneshotThemeFiles/apps/fun.png);
+    top: 352px;
+    left: 64px;
 }
 
 #settingsApp {
     background-image: url(../themeFiles/oneshotThemeFiles/apps/settings.png);
-    top: 352px;
+    top: 512px;
     left: 64px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
 }
 
 .app {
@@ -133,7 +141,6 @@ html, body {
     left: 60px;
     width: 600px;
     height: 34px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/draggable.png),pointer;
 }
 
 .windowicon {
@@ -151,7 +158,6 @@ html, body {
     height: 40px;
     top: -90px;
     left: 606px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
 }
 
 .windowcontainer {
@@ -180,14 +186,6 @@ html, body {
     gap: 20px;
 }
 
-.extrawindowcontainer {
-    position: relative;
-    top: -640px;
-    width: 700px;
-    height: 100px;
-    z-index: -1;
-}
-
 .filecontainer {
     display: grid;
     justify-items: center;
@@ -199,7 +197,6 @@ html, body {
 .textfiledocuments {
     width: 100px;
     height: 100px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
     text-align: center;
     position: relative;
     top: 15px;
@@ -239,7 +236,6 @@ html, body {
     display: inline-block;
     text-align: center;
     line-height: 100px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
 }
 
 .sbutton {
@@ -256,7 +252,6 @@ html, body {
     font-size: 22px;
     display: inline-block;
     text-align: center;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
 }
 
 .checkbutton {
@@ -277,7 +272,6 @@ html, body {
     display: block;
     text-align: center;
     line-height: 100px;
-    cursor:url(../themeFiles/oneshotThemeFiles/mouse/hover.png),pointer;
 }
 
 .button:hover {
